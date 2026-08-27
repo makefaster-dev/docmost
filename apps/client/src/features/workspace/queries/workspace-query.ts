@@ -46,6 +46,10 @@ export function useWorkspacePublicDataQuery(): UseQueryResult<
   return useQuery({
     queryKey: ["workspace-public"],
     queryFn: () => getWorkspacePublicData(),
+    // The server inlines this payload into the document so first render
+    // does not wait on a request round trip.
+    initialData: () =>
+      (window as any).BOOT_WORKSPACE as IPublicWorkspace | undefined,
   });
 }
 
