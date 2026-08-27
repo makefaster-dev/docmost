@@ -86,7 +86,9 @@ export class StaticModule implements OnModuleInit {
       app.get(RENDER_PATH, (req: any, res: any) => {
         const stream = fs.createReadStream(indexFilePath);
         res
-          .header('Cache-Control', 'no-cache, no-store, must-revalidate')
+          // Short freshness window: repeat visits within a minute reuse the
+          // cached document, while deploys still propagate quickly.
+          .header('Cache-Control', 'public, max-age=60, must-revalidate')
           .type('text/html')
           .send(stream);
       });
