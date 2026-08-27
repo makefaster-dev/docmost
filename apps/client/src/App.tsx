@@ -9,7 +9,9 @@ import { useTrackOrigin } from "@/hooks/use-track-origin";
 
 const Layout = lazy(() => import("@/components/layouts/global/layout.tsx"));
 const SetupWorkspace = lazy(() => import("@/pages/auth/setup-workspace.tsx"));
-const LoginPage = lazy(() => import("@/pages/auth/login"));
+// Bundled with the entry: the default route for signed-out visitors, so
+// first paint does not wait on a second sequential chunk request.
+import LoginPage from "@/pages/auth/login";
 const Home = lazy(() => import("@/pages/dashboard/home"));
 const Page = lazy(() => import("@/pages/page/page"));
 const AccountSettings = lazy(
