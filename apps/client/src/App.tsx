@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
-import Layout from "@/components/layouts/global/layout.tsx";
 import { Error404 } from "@/components/ui/error-404.tsx";
 import { isCloud } from "@/lib/config.ts";
 import { useTranslation } from "react-i18next";
@@ -8,8 +7,11 @@ import { useRedirectToCloudSelect } from "@/ee/hooks/use-redirect-to-cloud-selec
 import { useTrackOrigin } from "@/hooks/use-track-origin";
 
 
+const Layout = lazy(() => import("@/components/layouts/global/layout.tsx"));
 const SetupWorkspace = lazy(() => import("@/pages/auth/setup-workspace.tsx"));
-const LoginPage = lazy(() => import("@/pages/auth/login"));
+// Bundled with the entry: the default route for signed-out visitors, so
+// first paint does not wait on a second sequential chunk request.
+import LoginPage from "@/pages/auth/login";
 const Home = lazy(() => import("@/pages/dashboard/home"));
 const Page = lazy(() => import("@/pages/page/page"));
 const AccountSettings = lazy(
